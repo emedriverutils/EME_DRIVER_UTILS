@@ -46,7 +46,7 @@ public class VisionManagerTest extends LinearOpMode {
                 telemetry.addLine("If your robot is rotating to an aprilTag with ID " + Integer.toString(testTag) + " please press gamepad1.a");
                 telemetry.addLine("If not, try rotating the robot (for this one you can use drive controls) toward an aprilTag with ID " + Integer.toString(testTag));
                 telemetry.update();
-            }catch(IllegalAccessException e){
+            }catch(Exception e){
                 String exceptionMessage = TelemetryManager.exceptionPrintout(e);
                 while(opModeIsActive()){
                     telemetry.addLine("An exception occurred:");

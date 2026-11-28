@@ -6,6 +6,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
+import java.lang.reflect.InvocationTargetException;
+
 public class VisionManager {
     private final LimelightRunner limelight;
     private final ManualDrive drive;
@@ -26,8 +28,11 @@ public class VisionManager {
     public Pose2D localize(){
         return limelight.getBotPose();
     }
-    public void rotateTo(int aprilTag) throws IllegalAccessException{
+    public void rotateTo(int aprilTag) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, ClassCastException, NoSuchFieldException{
         drive.runGivenTurn(controller.calculate(limelight.getDX(aprilTag)), ManualDrive.NaNTurnBehavior.SET_TO_GAMEPAD_INPUT);
+    }
+    public void rotateTo(int[] aprilTags) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, ClassCastException, NoSuchFieldException{
+        drive.runGivenTurn(controller.calculate(limelight.getDX(aprilTags)), ManualDrive.NaNTurnBehavior.SET_TO_GAMEPAD_INPUT);
     }
 
     //BIOBUZZ
