@@ -15,8 +15,10 @@ public class HardwareManager {
     public static String[] servoNames = {};
     private static Map<String, Servo> servos;
     private static Limelight3A limelight;
+    public static HardwareMap hardwareMap;
 
     public static void startHardwareManager(HardwareMap hardwareMap, boolean hasLimelight, String[] newMotorNames, String[] newServoNames){
+        HardwareManager.hardwareMap = hardwareMap;
         if(newMotorNames != null && newMotorNames.length != 0){
             String[] currentNames = motorNames;
             motorNames = new String[currentNames.length + newMotorNames.length];
