@@ -23,3 +23,5 @@ RobotHeight: "9"
 drive: gamepad1.left_stick_y
 strafe: gamepad1.left_stick_x
 turn: gamepad1.right_stick_x
+#
+commandContainer: org.firstinspires.ftc.teamcode.AutoCommands

@@ -17,7 +17,7 @@ public class AutoDeleter extends LinearOpMode {
     private int mouseLocation = 0;
 
     private boolean confirmation() {
-        while (true) {
+        while (opModeIsActive()) {
             telemetry.addData("do you actually want to delete ", autos.get(mouseLocation));
             telemetry.addLine("press start to confirm.");
             telemetry.addLine("press back to cancel.");
@@ -28,6 +28,7 @@ public class AutoDeleter extends LinearOpMode {
                 return false;
             }
         }
+        return false;
     }
 
     public void runOpMode() {

@@ -18,7 +18,7 @@ import java.lang.reflect.InvocationTargetException;
 
 public class PedroManager {
     public Follower robot;
-    public static final PoseFactory poseMaker = PoseFactory.degrees();
+    public static final PoseFactory poseMaker = PoseFactory.radians();
 
     //constructors
     public PedroManager(Pose2D startPose, HardwareMap hardwareMap) {

@@ -59,7 +59,7 @@ public class AutoMaker extends LinearOpMode {
                     AutoCommands.AutoCommand selectedCommand = (AutoCommands.AutoCommand) AutoCommands.class.getDeclaredField(autoCommands.get(mouseLocation)).get(null);
 
                     //if the commands UI is done exit its UI
-                    if (selectedCommand.UI(telemetry, hardwareMap, autoFile)) {
+                    if (selectedCommand.runUI(telemetry, hardwareMap, autoFile)) {
                         commandIsSelected = false;
                         wasWritten = true;
                     }
